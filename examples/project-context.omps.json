@@ -1,0 +1,49 @@
+{
+  "omps_version": "0.1.0",
+  "id": "mem_project_001",
+  "type": "project_context",
+  "subject": {
+    "type": "project",
+    "id": "proj_website"
+  },
+  "scope": {
+    "type": "project",
+    "id": "proj_website"
+  },
+  "content": {
+    "format": "text/markdown",
+    "language": "en",
+    "value": "The project uses Next.js, TypeScript, PostgreSQL, and Vercel. Use pnpm. Run tests before final patches."
+  },
+  "sensitivity": "medium",
+  "consent": {
+    "basis": "user_confirmed",
+    "exportable": true,
+    "importable": true,
+    "shareable_with_agents": true,
+    "usable_for_personalization": true,
+    "usable_for_training": false,
+    "requires_confirmation_before_use": false
+  },
+  "retention": {
+    "mode": "until_deleted"
+  },
+  "provenance": {
+    "created_at": "2026-06-23T00:00:00Z",
+    "created_by": {
+      "type": "user",
+      "id": "user_123"
+    },
+    "source": {
+      "type": "manual_entry",
+      "ref": "project_settings"
+    },
+    "confidence": 1.0
+  },
+  "status": "active",
+  "tags": [
+    "tech-stack",
+    "coding-agent"
+  ],
+  "revision": 1
+}

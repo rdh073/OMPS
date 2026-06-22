@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rdh073/OMPS/schemas/memory-bundle.schema.json",
+  "title": "OMPS Memory Bundle",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "omps_version",
+    "bundle_id",
+    "created_at",
+    "created_by",
+    "items"
+  ],
+  "properties": {
+    "omps_version": {
+      "type": "string",
+      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+    },
+    "bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": true
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "export_policy": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "memory-item.schema.json"
+      }
+    },
+    "deletion_markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
