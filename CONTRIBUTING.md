@@ -36,7 +36,23 @@ Before opening a pull request, please check:
 - Examples are valid JSON.
 - New fields are documented in `SPEC.md`.
 - Security and privacy impact has been considered.
-- `python3 scripts/validate.py examples/memory-bundle.omps.json` passes.
+- The test suite passes: `pip install -e ".[dev]" && pytest`.
+- New normative rules add a conformance vector under `conformance/vectors/` plus a manifest entry.
+- If you add or change a rule, regenerate the registry: `python -m omps.rules > conformance/rules.md`.
+
+## Development Setup
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+pytest                                   # conformance corpus + property tests
+python -m omps.cli examples/*.omps.json  # validate documents
+```
+
+The canonical structural contract is `schemas/*.schema.json` (JSON Schema Draft
+2020-12). The validator in `omps/` drives those schemas — do not re-encode enums
+or required-field lists in Python. The behavioral contract is the language-neutral
+corpus in `conformance/`.
 
 ## Normative Language
 
