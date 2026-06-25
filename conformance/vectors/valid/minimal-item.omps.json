@@ -1,0 +1,41 @@
+{
+  "omps_version": "0.1.0",
+  "id": "mem_min_001",
+  "type": "preference",
+  "subject": {
+    "type": "user",
+    "id": "user_1"
+  },
+  "scope": {
+    "type": "user.global"
+  },
+  "content": {
+    "format": "text/plain",
+    "value": "x"
+  },
+  "sensitivity": "low",
+  "consent": {
+    "basis": "explicit_user_request",
+    "exportable": true,
+    "importable": true,
+    "shareable_with_agents": true,
+    "usable_for_personalization": true,
+    "usable_for_training": false,
+    "requires_confirmation_before_use": false
+  },
+  "retention": {
+    "mode": "until_deleted"
+  },
+  "provenance": {
+    "created_at": "2026-06-23T00:00:00Z",
+    "created_by": {
+      "type": "agent",
+      "id": "a1"
+    },
+    "source": {
+      "type": "conversation",
+      "ref": "c1"
+    }
+  },
+  "status": "active"
+}

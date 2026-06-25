@@ -1,0 +1,32 @@
+{
+  "omps_version": "0.1.0",
+  "id": "mem_min_001",
+  "type": "preference",
+  "subject": {
+    "type": "user",
+    "id": "user_1"
+  },
+  "scope": {
+    "type": "user.global"
+  },
+  "content": {
+    "format": "text/plain",
+    "value": "x"
+  },
+  "sensitivity": "low",
+  "retention": {
+    "mode": "until_deleted"
+  },
+  "provenance": {
+    "created_at": "2026-06-23T00:00:00Z",
+    "created_by": {
+      "type": "agent",
+      "id": "a1"
+    },
+    "source": {
+      "type": "conversation",
+      "ref": "c1"
+    }
+  },
+  "status": "active"
+}
