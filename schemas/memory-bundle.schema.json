@@ -14,7 +14,7 @@
   "properties": {
     "omps_version": {
       "type": "string",
-      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "bundle_id": {
       "type": "string",
