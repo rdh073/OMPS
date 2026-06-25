@@ -1,12 +1,16 @@
-name: Validate OMPS examples
+name: Validate OMPS
 
 on:
   push:
   pull_request:
 
 jobs:
-  validate:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -14,8 +18,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: ${{ matrix.python-version }}
 
-      - name: Validate examples
+      - name: Install package
+        run: pip install -e ".[dev]"
+
+      - name: Conformance corpus + property tests
+        run: pytest
+
+      - name: Validate published examples
+        run: python -m omps.cli examples/*.omps.json
+
+      - name: Rule registry is in sync
         run: |
-          python3 scripts/validate.py examples/*.omps.json
+          python -m omps.rules > /tmp/rules.md
+          diff -u conformance/rules.md /tmp/rules.md

@@ -1,0 +1,133 @@
+{
+  "vectors": [
+    {
+      "path": "valid/minimal-item.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": true,
+      "expect_rules": []
+    },
+    {
+      "path": "valid/temporary-context.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": true,
+      "expect_rules": []
+    },
+    {
+      "path": "valid/minimal-bundle.omps.json",
+      "kind": "bundle",
+      "level": 1,
+      "valid": true,
+      "expect_rules": []
+    },
+    {
+      "path": "valid/warn-custom-actor.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": true,
+      "expect_rules": [
+        "R-ADV-ACTOR"
+      ]
+    },
+    {
+      "path": "invalid/R-REQUIRED__missing-consent.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-REQUIRED"
+      ]
+    },
+    {
+      "path": "invalid/R-ENUM__bad-sensitivity.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-ENUM"
+      ]
+    },
+    {
+      "path": "invalid/R-ENUM__bad-scope.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-ENUM"
+      ]
+    },
+    {
+      "path": "invalid/R-TYPE__confidence-bool.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-TYPE"
+      ]
+    },
+    {
+      "path": "invalid/R-PATTERN__bad-version.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-PATTERN"
+      ]
+    },
+    {
+      "path": "invalid/R-RANGE__confidence-too-high.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-RANGE"
+      ]
+    },
+    {
+      "path": "invalid/R-MINLENGTH__empty-id.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-MINLENGTH"
+      ]
+    },
+    {
+      "path": "invalid/R-VERSION-UNSUPPORTED__major-2.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-VERSION-UNSUPPORTED"
+      ]
+    },
+    {
+      "path": "invalid/R-TIMESTAMP__non-rfc3339.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-TIMESTAMP"
+      ]
+    },
+    {
+      "path": "invalid/R-EXPIRES-ORDER__expires-before-created.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-EXPIRES-ORDER"
+      ]
+    },
+    {
+      "path": "invalid/R-JSON__not-object.omps.json",
+      "kind": "item",
+      "level": 1,
+      "valid": false,
+      "expect_rules": [
+        "R-JSON"
+      ]
+    }
+  ]
+}

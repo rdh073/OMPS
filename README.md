@@ -33,22 +33,34 @@ OMPS aims to make memory:
 
 ```text
 .
-|-- SPEC.md                         # OMPS-0001 draft specification
-|-- schemas/
-|   |-- memory-item.schema.json      # JSON Schema for a memory item
-|   `-- memory-bundle.schema.json    # JSON Schema for a memory bundle
+|-- SPEC.md                          # OMPS-0001 draft specification (normative prose)
+|-- schemas/                         # Canonical structural contract (JSON Schema 2020-12)
+|   |-- memory-item.schema.json
+|   |-- memory-bundle.schema.json
+|   `-- deletion-marker.schema.json
+|-- omps/                            # Reference validator (drives the schemas)
+|   |-- finding.py                   # Structured Finding{rule_id, severity, level, ...}
+|   |-- rules.py                     # Single rule registry -> severity/level/section
+|   |-- validate_structural.py       # Schema driver
+|   |-- validate_semantic.py         # Relational + time checks
+|   |-- canonical.py                 # RFC 8785 JCS + three hash domains
+|   `-- cli.py
+|-- conformance/                     # Canonical behavioral contract
+|   |-- vectors/{valid,invalid}/     # Language-neutral test vectors
+|   |-- manifest.json                # vector -> expected verdict + rule_ids
+|   `-- rules.md                     # Generated from omps/rules.py
+|-- tests/                           # Conformance corpus (TDD) + properties (PBT)
 |-- examples/
-|   |-- user-preference.omps.json
-|   |-- project-context.omps.json
-|   `-- memory-bundle.omps.json
-|-- scripts/
-|   `-- validate.py                  # Lightweight validator with no third-party dependencies
-|-- CONTRIBUTING.md
-|-- GOVERNANCE.md
-|-- SECURITY.md
-|-- CHANGELOG.md
-`-- LICENSE
+|-- docs/design/                     # Architecture design notes
+|-- scripts/validate.py              # Compatibility shim -> omps.cli
+|-- pyproject.toml
+|-- CONTRIBUTING.md / GOVERNANCE.md / SECURITY.md / CHANGELOG.md / LICENSE
 ```
+
+The three contracts are kept separate on purpose: `SPEC.md` is the normative
+prose, `schemas/` is the canonical machine-readable structure, and
+`conformance/` is the behavioral corpus any implementation in any language can
+run. The validator does not re-encode the schema rules — it drives them.
 
 ## Quick Example
 
@@ -88,10 +100,19 @@ OMPS aims to make memory:
 ## Validate Examples
 
 ```bash
-python3 scripts/validate.py examples/user-preference.omps.json
-python3 scripts/validate.py examples/project-context.omps.json
-python3 scripts/validate.py examples/memory-bundle.omps.json
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+
+# validate any item or bundle (errors fail, warnings do not; --strict flips that)
+python -m omps.cli examples/*.omps.json
+python -m omps.cli --json examples/memory-bundle.omps.json
+
+# run the conformance corpus and property tests
+pytest
 ```
+
+The historical `python3 scripts/validate.py <file>` invocation still works; it is
+now a thin shim over the `omps` package.
 
 ## Current Status
 

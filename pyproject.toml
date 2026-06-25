@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omps"
+version = "0.1.0"
+description = "Reference validator and conformance tooling for the Open Memory Portability Specification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "OMPS contributors" }]
+dependencies = [
+  "jsonschema>=4.26,<5",
+  "rfc8785>=0.1.4,<0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "hypothesis>=6.150,<7",
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+omps = "omps.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["omps"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

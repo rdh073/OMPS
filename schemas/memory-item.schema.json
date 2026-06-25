@@ -20,7 +20,7 @@
   "properties": {
     "omps_version": {
       "type": "string",
-      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "id": {
       "type": "string",
@@ -236,6 +236,11 @@
           "required": [
             "type"
           ],
+          "properties": {
+            "type": {
+              "type": "string"
+            }
+          },
           "additionalProperties": true
         },
         "source": {
@@ -243,6 +248,11 @@
           "required": [
             "type"
           ],
+          "properties": {
+            "type": {
+              "type": "string"
+            }
+          },
           "additionalProperties": true
         },
         "confidence": {

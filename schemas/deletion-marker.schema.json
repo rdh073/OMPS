@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rdh073/OMPS/schemas/deletion-marker.schema.json",
+  "title": "OMPS Deletion Marker",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "type",
+    "target_id",
+    "deleted_at",
+    "deleted_by"
+  ],
+  "properties": {
+    "type": {
+      "const": "deletion_marker"
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deleted_at": {
+      "type": "string"
+    },
+    "deleted_by": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "reason": {
+      "type": "string"
+    },
+    "propagate": {
+      "type": "boolean"
+    }
+  }
+}

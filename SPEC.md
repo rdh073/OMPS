@@ -615,7 +615,7 @@ Each memory item MUST include `provenance`.
 
 `provenance.created_at` MUST be present.
 
-`provenance.created_by.type` SHOULD be one of:
+`provenance.created_by.type` MUST be present and MUST be a string, because provenance is a load-bearing trust signal. It SHOULD be one of:
 
 - `user`
 - `agent`
@@ -624,7 +624,7 @@ Each memory item MUST include `provenance`.
 - `system`
 - `importer`
 
-`provenance.source.type` SHOULD be one of:
+`provenance.source.type` MUST be present and MUST be a string. It SHOULD be one of:
 
 - `conversation`
 - `document`
@@ -1281,7 +1281,7 @@ Future versions MAY request registration for OMPS media types.
 
 ## 35. Appendix A: Abridged JSON Schema
 
-This schema is illustrative and incomplete. A production schema should be published as a separate canonical artifact.
+This schema is illustrative and incomplete. The canonical, normative structural schemas are published in the repository `schemas/` directory (`memory-item.schema.json`, `memory-bundle.schema.json`, and `deletion-marker.schema.json`) as JSON Schema Draft 2020-12. This appendix is a non-normative excerpt; where it disagrees with the published schemas, the published schemas govern.
 
 ```json
 {
